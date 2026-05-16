@@ -1,0 +1,19 @@
+package com.example.hastakalashopfinal
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+
+@Dao
+interface ProductDao {
+
+    @Insert
+    suspend fun insertProduct(product: Product)
+
+    @Query("SELECT * FROM products")
+    suspend fun getAllProducts(): List<Product>
+
+    @Update
+    suspend fun updateProduct(product: Product)
+}
